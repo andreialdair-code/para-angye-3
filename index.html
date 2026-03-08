@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Angye</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:black;
+color:white;
+text-align:center;
+overflow-x:hidden;
+}
+
+/* fondo estrellas */
+
+.estrellas{
+position:fixed;
+width:100%;
+height:100%;
+background:url("https://www.transparenttextures.com/patterns/stardust.png");
+z-index:-1;
+}
+
+/* nombre */
+
+.nombre{
+font-size:60px;
+margin-top:30px;
+color:#ffd1dc;
+text-shadow:0 0 10px #ff4f81;
+}
+
+/* contenedor */
+
+.container{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+/* AREA ORBITA */
+
+.orbita{
+position:relative;
+width:500px;
+height:500px;
+margin:60px auto;
+}
+
+/* CORAZON CENTRAL FIJO */
+
+.corazon-centro{
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+font-size:90px;
+animation:latido 1s infinite;
+z-index:2;
+}
+
+@keyframes latido{
+0%{transform:translate(-50%,-50%) scale(1);}
+50%{transform:translate(-50%,-50%) scale(1.2);}
+100%{transform:translate(-50%,-50%) scale(1);}
+}
+
+/* CAPA QUE GIRA */
+
+.orbitador{
+position:absolute;
+width:100%;
+height:100%;
+animation:girar 30s linear infinite;
+}
+
+@keyframes girar{
+from{transform:rotate(0deg);}
+to{transform:rotate(360deg);}
+}
+
+/* FOTOS */
+
+.foto{
+position:absolute;
+width:120px;
+height:120px;
+border-radius:18px;
+object-fit:cover;
+box-shadow:0 10px 25px rgba(0,0,0,0.6);
+}
+
+/* DISTRIBUCION CIRCULAR */
+
+.f1{ top:0; left:190px; }
+
+.f2{ top:140px; right:0; }
+
+.f3{ bottom:0; left:190px; }
+
+.f4{ top:140px; left:0; }
+
+.f5{ top:40px; right:40px; }
+
+/* BOTON */
+
+button{
+margin-top:20px;
+padding:15px 30px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:#ff4f81;
+color:white;
+cursor:pointer;
+}
+
+/* CARTA */
+
+.carta{
+display:none;
+margin-top:30px;
+background:white;
+color:#ff4f81;
+padding:30px;
+border-radius:15px;
+font-size:20px;
+max-width:550px;
+margin-left:auto;
+margin-right:auto;
+animation:aparecer 2s;
+}
+
+@keyframes aparecer{
+from{opacity:0;transform:scale(0.8);}
+to{opacity:1;transform:scale(1);}
+}
+
+/* contador */
+
+#contador{
+margin-top:20px;
+font-size:18px;
+color:#ffd1dc;
+}
+
+/* corazones */
+
+.corazon{
+position:fixed;
+top:-10px;
+font-size:20px;
+animation:caer linear infinite;
+}
+
+@keyframes caer{
+0%{transform:translateY(-10px);}
+100%{transform:translateY(100vh);}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="estrellas"></div>
+
+<audio id="musica" loop>
+<source src="tiamo.mp3" type="audio/mpeg">
+</audio>
+
+<div class="nombre">ANGYE</div>
+
+<div class="container">
+
+<p>
+Hoy no quiero hablar solo de nosotros,
+hoy quiero hablar de ti.
+
+De la mujer fuerte que eres,
+de la persona que ha sabido levantarse frente a los obstáculos
+y seguir adelante con valentía.
+
+Porque los momentos juntos son muchos,
+pero el sentimiento que vivimos en cada segundo de ellos
+son muchos más.
+</p>
+
+<div class="orbita">
+
+<div class="corazon-centro">❤️</div>
+
+<div class="orbitador">
+
+<img src="foto1.jpg" class="foto f1">
+<img src="foto2.jpg" class="foto f2">
+<img src="foto3.jpg" class="foto f3">
+<img src="foto4.jpg" class="foto f4">
+<img src="foto5.jpg" class="foto f5">
+
+</div>
+
+</div>
+
+<button onclick="iniciar()">Abrir mensaje</button>
+
+<div id="contador"></div>
+
+<div class="carta" id="carta">
+
+Angye,
+
+Hoy quiero recordarte algo importante.
+
+Eres una mujer fuerte, valiente y admirable.
+La vida puede poner obstáculos en el camino, pero tú has demostrado
+que tienes la fuerza para seguir adelante.
+
+Tu historia, tu manera de luchar y tu corazón
+son cosas que merecen ser celebradas.
+
+Hoy celebro a la mujer increíble que eres.
+
+Nunca olvides tu valor.
+
+</div>
+
+</div>
+
+<script>
+
+function iniciar(){
+document.getElementById("musica").play();
+document.getElementById("carta").style.display="block";
+}
+
+/* corazones cayendo */
+
+function crearCorazon(){
+const heart=document.createElement("div");
+heart.classList.add("corazon");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove();},6000);
+}
+
+setInterval(crearCorazon,300);
+
+/* contador */
+
+const inicio = new Date("2025-12-26");
+
+function actualizar(){
+const hoy = new Date();
+const diff = hoy - inicio;
+
+const dias = Math.floor(diff/(1000*60*60*24));
+
+document.getElementById("contador").innerHTML =
+"Compartiendo momentos desde hace " + dias + " días";
+}
+
+setInterval(actualizar,1000);
+actualizar();
+
+</script>
+
+</body>
+</html>
